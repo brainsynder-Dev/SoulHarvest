@@ -355,6 +355,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_soul_steel_nugget", has(ModItems.SOUL_STEEL_NUGGET.get()))
                 .save(output);
 
+        shapeless(RecipeCategory.MISC, ModItems.FILTER.get())
+                .requires(ModItems.FILTER.get())
+                .unlockedBy("has_filter", has(ModItems.FILTER.get()))
+                .save(output, ModConstants.MOD_ID + ":filter_reset");
+
         shapeless(RecipeCategory.MISC, ModItems.SOUL_EMBER.get(), 4)
                 .requires(Items.COAL, 4)
                 .requires(ModItems.SOUL_CRYSTAL.get())

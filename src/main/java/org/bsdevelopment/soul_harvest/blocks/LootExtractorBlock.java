@@ -27,6 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.bsdevelopment.soul_harvest.blocks.entity.LootExtractorBlockEntity;
 import org.bsdevelopment.soul_harvest.container.LootExtractorContainer;
 import org.bsdevelopment.soul_harvest.registry.ModBlocks;
+import org.bsdevelopment.soul_harvest.registry.ModComponents;
 import org.bsdevelopment.soul_harvest.registry.ModItems;
 import org.jspecify.annotations.Nullable;
 
@@ -52,7 +53,7 @@ public class LootExtractorBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (itemStack.is(ModItems.SOUL_WAND.get())) return InteractionResult.PASS;
+        if (itemStack.is(ModItems.SOUL_WAND.get()) || itemStack.has(ModComponents.FILTER_SETTINGS.get())) return InteractionResult.PASS;
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 

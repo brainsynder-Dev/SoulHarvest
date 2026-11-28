@@ -10,6 +10,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -19,13 +20,15 @@ import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.bsdevelopment.soul_harvest.blocks.LootExtractorBlock;
+import org.bsdevelopment.soul_harvest.blocks.entity.base.IFilterable;
 import org.bsdevelopment.soul_harvest.blocks.entity.base.ILinkable;
 import org.bsdevelopment.soul_harvest.blocks.entity.base.InventoryBlockEntity;
+import org.bsdevelopment.soul_harvest.component.FilterSettings;
 import org.bsdevelopment.soul_harvest.items.FilterItem;
 import org.bsdevelopment.soul_harvest.registry.ModBlocks;
 import org.bsdevelopment.soul_harvest.registry.ModItems;
 
-public class LootExtractorBlockEntity extends InventoryBlockEntity implements ILinkable {
+public class LootExtractorBlockEntity extends InventoryBlockEntity implements ILinkable, IFilterable {
     public static final int SETTING_WHITELIST = 0;
     public static final int SETTING_MATCH_COMPONENTS = 1;
     public static final int SETTING_ENABLED = 2;
@@ -169,6 +172,19 @@ public class LootExtractorBlockEntity extends InventoryBlockEntity implements IL
     @Override
     public boolean isLinked() {
         return altarPos != null;
+    }
+
+    @Override
+    public FilterSettings copyFilterSettings() {
+        return new FilterSettings(ItemContainerContents.fromItems(filter.getItems()), whitelist, matchComponents);
+    }
+
+    @Override
+    public void applyFilterSettings(FilterSettings settings) {
+        whitelist = settings.whitelist();
+        matchComponents = settings.matchComponents();
+        settings.filters().copyInto(filter.getItems());
+        filter.setChanged();
     }
 
     @Override

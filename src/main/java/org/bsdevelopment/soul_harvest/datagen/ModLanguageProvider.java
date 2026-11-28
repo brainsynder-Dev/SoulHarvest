@@ -123,10 +123,14 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.FILTER.get(), "Filter",
                 new Translation("description.1", "Use to set up filters, sneak-use to flip whitelist and blacklist"),
                 new Translation("description.2", "Put it in a Loot Extractor filter slot for extra rules"),
-                new Translation("blacklist", "Filter (Blacklist)")
+                new Translation("description.3", "Sneak-use on a Loot Extractor to copy its filters, use on another to paste them"),
+                new Translation("blacklist", "Filter (Blacklist)"),
+                new Translation("copied", "Holds copied filter settings")
         );
         add(ModFluids.LIQUID_EXPERIENCE_TYPE.get().getDescriptionId(), "Liquid Experience");
 
+        add("message.soul_harvest.filter.copied", "Filter settings copied");
+        add("message.soul_harvest.filter.pasted", "Filter settings pasted");
         add("message.soul_harvest.wand.bound", "Wand bound to the Soul Harvest Altar");
         add("message.soul_harvest.wand.linked", "Loot Extractor linked to the altar");
         add("message.soul_harvest.wand.unlinked", "Loot Extractor unlinked");

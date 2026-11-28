@@ -1,3 +1,6 @@
+## 26.1.2-7
+- feat: filter setting copying/pasting for Loot Extractor using the Filter Item
+
 ## 26.1.2-6
 - refactor: allow Charcoal in the Soul Crystal recipe using the coals tag
 - refactor: allow recipes to accept Soul Sand or Soul Soil in place of only Soul Soil
