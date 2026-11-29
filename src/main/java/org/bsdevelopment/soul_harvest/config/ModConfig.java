@@ -25,6 +25,7 @@ public class ModConfig {
 
     public static boolean spawnPadChunkLoadedSpawning;
     public static int spawnPadPlayerRange;
+    public static boolean spawnPadNaturalSpawnReason;
     public static boolean soulAshBiomeSpawns;
     public static int soulAshSpawnInterval;
     public static int soulAshMaxEntities;
@@ -55,6 +56,9 @@ public class ModConfig {
         bind(builder
                 .comment("Range in blocks a player must be within for an awakened spawn pad to spawn mobs. Only used when chunk_loaded_spawning is false.")
                 .defineInRange("player_range", 32, 1, 128), value -> spawnPadPlayerRange = value);
+        bind(builder
+                .comment("Should mobs from awakened spawn pads count as natural spawns? When false they count as spawner spawns, which mods like Apotheosis use to block their special mobs.")
+                .define("natural_spawn_reason", true), value -> spawnPadNaturalSpawnReason = value);
         builder.pop();
 
         builder.push("soul_ash");

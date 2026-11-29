@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.bsdevelopment.soul_harvest.config.MobSpawnConfig;
 import org.bsdevelopment.soul_harvest.config.ModConfig;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
@@ -235,6 +234,7 @@ public abstract class SpawnPadBlock extends Block {
         int nearbyMobs = level.getEntitiesOfClass(Mob.class, padArea, mob -> mob.getType().getCategory() == getSpawnCategory()).size();
         if (nearbyMobs >= maxEntities) return;
 
+        EntitySpawnReason spawnReason = ModConfig.spawnPadNaturalSpawnReason ? EntitySpawnReason.NATURAL : EntitySpawnReason.SPAWNER;
         int remainingRoom = maxEntities - nearbyMobs;
         while (remainingRoom > 0) {
             SpawnSelection selection = selectSpawn(level, center, random);
@@ -246,7 +246,7 @@ public abstract class SpawnPadBlock extends Block {
                 BlockPos spawnPos = center.offset(random.nextInt(size) - radius, 1, random.nextInt(size) - radius);
                 if (!isSpawnLightValid(level.getMaxLocalRawBrightness(spawnPos)) || !SpawnPlacements.isSpawnPositionOk(selection.type(), level, spawnPos)) continue;
 
-                Entity spawnedMob = selection.type().create(level, null, spawnPos, EntitySpawnReason.SPAWNER, true, false);
+                Entity spawnedMob = selection.type().create(level, null, spawnPos, spawnReason, true, false);
                 if ((spawnedMob == null) || !level.noCollision(spawnedMob, spawnedMob.getDimensions(spawnedMob.getPose()).makeBoundingBox(spawnedMob.position()))) continue;
 
                 level.addFreshEntityWithPassengers(spawnedMob);
