@@ -1,3 +1,6 @@
+## 261.2-8
+- fix: stop logging deaths of named mobs killed by the Soul Harvest fake player
+
 ## 26.1.2-7
 - feat: filter setting copying/pasting for Loot Extractor using the Filter Item
 - feat: add Spawn Pad config to spawn mobs while the chunk is loaded or within a set player range

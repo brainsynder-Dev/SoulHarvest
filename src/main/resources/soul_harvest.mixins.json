@@ -4,6 +4,7 @@
   "package": "org.bsdevelopment.soul_harvest.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "LivingEntityDeathLogMixin",
     "LivingEntityHushMixin",
     "MobHushMixin",
     "PlayerHushMixin"
