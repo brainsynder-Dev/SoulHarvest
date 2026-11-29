@@ -19,7 +19,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.bsdevelopment.soul_harvest.config.MobSpawnConfig;
+import org.bsdevelopment.soul_harvest.config.ModConfig;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
 import org.bsdevelopment.soul_harvest.registry.ModTags;
 import org.bsdevelopment.soul_harvest.utilities.MobVariants;
@@ -221,7 +223,11 @@ public abstract class SpawnPadBlock extends Block {
     private void spawnMobs(ServerLevel level, BlockPos center, int size, RandomSource random) {
         level.scheduleTick(center, this, getSpawnInterval(size));
         if (!getSpawnCategory().isFriendly() && level.getDifficulty() == Difficulty.PEACEFUL) return;
-        if (!level.hasNearbyAlivePlayer(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 32)) return;
+
+        boolean canSpawn = ModConfig.spawnPadChunkLoadedSpawning
+                ? level.isPositionEntityTicking(center)
+                : level.hasNearbyAlivePlayer(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, ModConfig.spawnPadPlayerRange);
+        if (!canSpawn) return;
 
         int radius = size / 2;
         int maxEntities = getMaxEntities(size);

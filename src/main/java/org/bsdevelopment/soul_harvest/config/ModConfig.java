@@ -23,6 +23,8 @@ public class ModConfig {
     private static final List<Runnable> BAKE_ACTIONS;
     private static final Map<Identifier, Integer> RUNE_MAX_STACKS;
 
+    public static boolean spawnPadChunkLoadedSpawning;
+    public static int spawnPadPlayerRange;
     public static boolean soulAshBiomeSpawns;
     public static int soulAshSpawnInterval;
     public static int soulAshMaxEntities;
@@ -45,6 +47,15 @@ public class ModConfig {
         BAKE_ACTIONS = new ArrayList<>();
         RUNE_MAX_STACKS = new HashMap<>();
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+
+        builder.push("spawn_pads");
+        bind(builder
+                .comment("Should awakened spawn pads spawn mobs whenever their chunk is loaded (by a nearby player or force loading)? When false, a player must be within player_range blocks.")
+                .define("chunk_loaded_spawning", true), value -> spawnPadChunkLoadedSpawning = value);
+        bind(builder
+                .comment("Range in blocks a player must be within for an awakened spawn pad to spawn mobs. Only used when chunk_loaded_spawning is false.")
+                .defineInRange("player_range", 32, 1, 128), value -> spawnPadPlayerRange = value);
+        builder.pop();
 
         builder.push("soul_ash");
         bind(builder

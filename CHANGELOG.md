@@ -1,5 +1,6 @@
 ## 26.1.2-7
 - feat: filter setting copying/pasting for Loot Extractor using the Filter Item
+- feat: add Spawn Pad config to spawn mobs while the chunk is loaded or within a set player range
 
 ## 26.1.2-6
 - refactor: allow Charcoal in the Soul Crystal recipe using the coals tag
