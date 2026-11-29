@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class ModTextureMetaProvider implements DataProvider {
-    private final Map<String, JsonObject> animations = new LinkedHashMap<>();
+    private final Map<String, JsonObject> textureMetas = new LinkedHashMap<>();
     private final PackOutput output;
 
     public ModTextureMetaProvider(PackOutput output) {
@@ -21,11 +21,12 @@ public class ModTextureMetaProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
-        animations.clear();
+        textureMetas.clear();
         addAnimations();
+        addStretchedSprites();
 
         Path texturesFolder = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(ModConstants.MOD_ID).resolve("textures");
-        return CompletableFuture.allOf(animations.entrySet().stream().map(entry -> DataProvider.saveStable(cache, entry.getValue(), texturesFolder.resolve(entry.getKey() + ".png.mcmeta"))).toArray(CompletableFuture[]::new));
+        return CompletableFuture.allOf(textureMetas.entrySet().stream().map(entry -> DataProvider.saveStable(cache, entry.getValue(), texturesFolder.resolve(entry.getKey() + ".png.mcmeta"))).toArray(CompletableFuture[]::new));
     }
 
     @Override
@@ -88,6 +89,11 @@ public class ModTextureMetaProvider implements DataProvider {
         animate("item/soul_ember", 3, true);
     }
 
+    private void addStretchedSprites() {
+        stretchSprite("notice_plate", 16, 16, 2);
+        stretchSprite("notice_plate_flash", 16, 16, 2);
+    }
+
     private void animate(String texture, int frameTime, boolean interpolate) {
         JsonObject animation = new JsonObject();
         animation.addProperty("frametime", frameTime);
@@ -105,9 +111,24 @@ public class ModTextureMetaProvider implements DataProvider {
         addAnimation(texture, animation);
     }
 
+    private void stretchSprite(String sprite, int width, int height, int border) {
+        JsonObject scaling = new JsonObject();
+        scaling.addProperty("type", "nine_slice");
+        scaling.addProperty("width", width);
+        scaling.addProperty("height", height);
+        scaling.addProperty("border", border);
+
+        JsonObject gui = new JsonObject();
+        gui.add("scaling", scaling);
+
+        JsonObject meta = new JsonObject();
+        meta.add("gui", gui);
+        textureMetas.put("gui/sprites/" + sprite, meta);
+    }
+
     private void addAnimation(String texture, JsonObject animation) {
         JsonObject meta = new JsonObject();
         meta.add("animation", animation);
-        animations.put(texture, meta);
+        textureMetas.put(texture, meta);
     }
 }

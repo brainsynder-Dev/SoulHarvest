@@ -2,6 +2,7 @@
 - feat: filter setting copying/pasting for Loot Extractor using the Filter Item
 - feat: add Spawn Pad config to spawn mobs while the chunk is loaded or within a set player range
 - feat: config option for spawn pads to spawn mobs as natural spawns so Apotheosis invaders can spawn
+- feat: add notice plates for messages from the mod
 
 ## 26.1.2-6
 - refactor: allow Charcoal in the Soul Crystal recipe using the coals tag

@@ -5,8 +5,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import org.bsdevelopment.soul_harvest.client.NoticeOverlay;
 import org.bsdevelopment.soul_harvest.client.render.HushAreaRenderer;
 import org.bsdevelopment.soul_harvest.client.screen.FilterScreen;
 import org.bsdevelopment.soul_harvest.client.screen.FluidTooltipRenderer;
@@ -30,6 +33,11 @@ public class SoulHarvestClient {
     @SubscribeEvent
     public static void registerTooltips(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(WisdomVesselItem.FluidTooltip.class, FluidTooltipRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.OVERLAY_MESSAGE, NoticeOverlay.LAYER_ID, NoticeOverlay::render);
     }
 
     @SubscribeEvent

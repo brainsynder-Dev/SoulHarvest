@@ -129,6 +129,7 @@ public class ModLanguageProvider extends LanguageProvider {
         );
         add(ModFluids.LIQUID_EXPERIENCE_TYPE.get().getDescriptionId(), "Liquid Experience");
 
+        add("message.soul_harvest.repeat_count", "  x%s");
         add("message.soul_harvest.filter.copied", "Filter settings copied");
         add("message.soul_harvest.filter.pasted", "Filter settings pasted");
         add("message.soul_harvest.wand.bound", "Wand bound to the Soul Harvest Altar");
