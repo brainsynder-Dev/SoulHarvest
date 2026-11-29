@@ -8,8 +8,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.bsdevelopment.soul_harvest.blocks.RiftPadBlock;
 import org.bsdevelopment.soul_harvest.blocks.base.DirectionalPlateBlock;
@@ -24,6 +26,7 @@ import org.bsdevelopment.soul_harvest.registry.ModParticles;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 public class RiftPadBlockEntity extends DataSaverBlockEntity implements ILinkable {
     private static final Map<GlobalPos, Long> LAST_SOUND_TIMES = new HashMap<>();
@@ -39,6 +42,11 @@ public class RiftPadBlockEntity extends DataSaverBlockEntity implements ILinkabl
         BlockState destinationState = level.getBlockState(destinationPos);
         if (!destinationState.is(ModBlocks.DESTINATION_PAD.getBlock())) {
             linkPosition(null);
+            return;
+        }
+
+        if ((entity instanceof Mob) && isDestinationOverloaded(level)) {
+            entity.discard();
             return;
         }
 
@@ -84,6 +92,17 @@ public class RiftPadBlockEntity extends DataSaverBlockEntity implements ILinkabl
         compound.putInt("y", destinationPos.getY());
         compound.putInt("z", destinationPos.getZ());
         tag.put("bound_destination", compound);
+    }
+
+    private boolean isDestinationOverloaded(ServerLevel level) {
+        if (!ModConfig.riftPadLagProtection) return false;
+
+        long lagTickTime = TimeUnit.MILLISECONDS.toNanos(ModConfig.riftPadLagTickTime);
+        if (ModConfig.riftPadCheckTickTime && (level.getServer().getAverageTickTimeNanos() <= lagTickTime)) return false;
+
+        int radius = ModConfig.riftPadDestinationRadius;
+        AABB destinationArea = new AABB(destinationPos).inflate(radius, 2, radius);
+        return level.getEntitiesOfClass(Mob.class, destinationArea).size() >= ModConfig.riftPadMaxDestinationMobs;
     }
 
     private void playTeleportSound(ServerLevel level) {

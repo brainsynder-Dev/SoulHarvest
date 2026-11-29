@@ -36,6 +36,11 @@ public class ModConfig {
     public static boolean soulBloomRedstoneUpdates;
     public static float riftPadSoundVolume;
     public static int riftPadSoundCooldown;
+    public static boolean riftPadLagProtection;
+    public static boolean riftPadCheckTickTime;
+    public static int riftPadLagTickTime;
+    public static int riftPadMaxDestinationMobs;
+    public static int riftPadDestinationRadius;
     public static int riftAnchorRange;
     public static int gravityAnchorRange;
     public static int wisdomVesselMaxLevel;
@@ -98,6 +103,21 @@ public class ModConfig {
         bind(builder
                 .comment("Minimum ticks between teleport sounds at the same Destination Pad.")
                 .defineInRange("sound_cooldown", 20, 0, 1200), value -> riftPadSoundCooldown = value);
+        bind(builder
+                .comment("Should mobs teleporting to a crowded Destination Pad be voided? Players and items always teleport.")
+                .define("lag_protection", true), value -> riftPadLagProtection = value);
+        bind(builder
+                .comment("Should lag_protection only void mobs while the server is lagging (average tick time over lag_tick_time)? When false, only the number of mobs is checked.")
+                .define("check_tick_time", false), value -> riftPadCheckTickTime = value);
+        bind(builder
+                .comment("Average milliseconds per server tick above which the server counts as lagging. Only used when check_tick_time is true (50 = 20 TPS).")
+                .defineInRange("lag_tick_time", 200, 1, 1000), value -> riftPadLagTickTime = value);
+        bind(builder
+                .comment("Number of mobs within destination_radius of a Destination Pad that counts as crowded for lag_protection.")
+                .defineInRange("max_destination_mobs", 250, 1, 1000), value -> riftPadMaxDestinationMobs = value);
+        bind(builder
+                .comment("Radius in blocks around a Destination Pad in which mobs are counted for lag_protection.")
+                .defineInRange("destination_radius", 3, 1, 16), value -> riftPadDestinationRadius = value);
         builder.pop();
 
         builder.push("rift_anchor");
