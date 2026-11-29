@@ -17,6 +17,8 @@ import org.bsdevelopment.soul_harvest.blocks.entity.base.ILinkable;
 import org.bsdevelopment.soul_harvest.items.base.BaseItem;
 import org.bsdevelopment.soul_harvest.registry.ModBlocks;
 import org.bsdevelopment.soul_harvest.registry.ModComponents;
+import org.bsdevelopment.soul_harvest.utilities.MessageType;
+import org.bsdevelopment.soul_harvest.utilities.Messages;
 
 import java.util.function.Consumer;
 
@@ -52,7 +54,7 @@ public class SoulWandItem extends BaseItem {
             ItemStack wand = player.getItemInHand(hand);
             wand.remove(ModComponents.LINKED_ALTAR.get());
             wand.remove(ModComponents.LINKED_DESTINATION.get());
-            player.sendSystemMessage(Component.translatable("message.soul_harvest.wand.cleared"));
+            Messages.send(player, MessageType.INFO, "message.soul_harvest.wand.cleared");
         }
 
         return InteractionResult.SUCCESS;
@@ -80,7 +82,7 @@ public class SoulWandItem extends BaseItem {
         wand.remove(otherComponent);
         wand.set(component, GlobalPos.of(level.dimension(), context.getClickedPos()));
         playSound(level, context.getClickedPos(), 0.8f);
-        player.sendSystemMessage(Component.translatable(messageKey));
+        Messages.send(player, MessageType.INFO, messageKey);
         return InteractionResult.SUCCESS;
     }
 
@@ -94,24 +96,24 @@ public class SoulWandItem extends BaseItem {
 
         if (player.isShiftKeyDown()) {
             linkable.linkPosition(null);
-            player.sendSystemMessage(Component.translatable("message.soul_harvest." + unlinkedKey));
+            Messages.send(player, MessageType.INFO, "message.soul_harvest." + unlinkedKey);
             return InteractionResult.SUCCESS;
         }
 
         GlobalPos source = context.getItemInHand().get(component);
         if (source == null) {
-            player.sendSystemMessage(Component.translatable("message.soul_harvest." + missingKey));
+            Messages.send(player, MessageType.WARNING, "message.soul_harvest." + missingKey);
             return InteractionResult.FAIL;
         }
 
         if (!source.dimension().equals(level.dimension()) || !source.pos().closerThan(pos, range)) {
-            player.sendSystemMessage(Component.translatable("message.soul_harvest." + tooFarKey));
+            Messages.send(player, MessageType.WARNING, "message.soul_harvest." + tooFarKey);
             return InteractionResult.FAIL;
         }
 
         linkable.linkPosition(source.pos());
         playSound(level, pos, 1.2f);
-        player.sendSystemMessage(Component.translatable("message.soul_harvest." + linkedKey));
+        Messages.send(player, MessageType.SUCCESS, "message.soul_harvest." + linkedKey);
         return InteractionResult.SUCCESS;
     }
 

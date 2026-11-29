@@ -9,8 +9,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import org.bsdevelopment.soul_harvest.network.PacketHandler;
-import org.bsdevelopment.soul_harvest.network.client.DebugChatMessagePayload;
 import org.bsdevelopment.soul_harvest.utilities.storage.BulkStorage;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,14 +21,16 @@ import java.util.stream.Stream;
 
 public class DebugUtil {
     public static void sendDebugMessages(Player player, String message, Object... args) {
-        PacketHandler.sendPayload(player, new DebugChatMessagePayload(translateColorCodes(String.format(message, args))));
+        Messages.send(player, MessageType.DEBUG, translateColorCodes(String.format(message, args)));
     }
 
     public static MutableComponent translateColorCodes(@NotNull String input) {
         Pattern colorCodePattern = Pattern.compile("&([0-9a-fA-Fk-oK-OrR])");
         MutableComponent output = Component.literal("").withStyle(ChatFormatting.WHITE);
 
-        for (String part : input.split("\n")) {
+        String[] parts = input.split("\n");
+        for (int index = 0; index < parts.length; index++) {
+            String part = parts[index];
             ChatFormatting currentColor = ChatFormatting.WHITE;
             Matcher matcher = colorCodePattern.matcher(part);
             int lastEnd = 0;
@@ -46,7 +46,7 @@ public class DebugUtil {
 
             if (lastEnd < part.length()) output.append(Component.literal(part.substring(lastEnd)).withStyle(currentColor));
 
-            output.append(Component.literal("\n"));
+            if (index < parts.length - 1) output.append(Component.literal("\n"));
         }
         return output;
     }

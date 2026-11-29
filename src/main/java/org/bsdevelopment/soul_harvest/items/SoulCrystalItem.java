@@ -1,7 +1,6 @@
 package org.bsdevelopment.soul_harvest.items;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,6 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.bsdevelopment.soul_harvest.blocks.base.SpawnPadBlock;
 import org.bsdevelopment.soul_harvest.items.base.BaseItem;
+import org.bsdevelopment.soul_harvest.utilities.MessageType;
+import org.bsdevelopment.soul_harvest.utilities.Messages;
 
 public class SoulCrystalItem extends BaseItem {
     public SoulCrystalItem(Properties properties) {
@@ -29,20 +30,20 @@ public class SoulCrystalItem extends BaseItem {
         if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
 
         if (state.getValue(SpawnPadBlock.SIGIL) != 0) {
-            player.sendSystemMessage(Component.translatable(spawnPad.getMessageKey("already_awakened")));
+            Messages.send(player, MessageType.INFO, spawnPad.getMessageKey("already_awakened"));
             return InteractionResult.FAIL;
         }
 
         int size = spawnPad.findPadSize(level, center);
         if (size == 0) {
-            player.sendSystemMessage(Component.translatable(spawnPad.getMessageKey("incomplete")));
+            Messages.send(player, MessageType.WARNING, spawnPad.getMessageKey("incomplete"));
             return InteractionResult.FAIL;
         }
 
         int crystalCost = SpawnPadBlock.getCrystalCost(size);
         ItemStack crystals = context.getItemInHand();
         if (!player.hasInfiniteMaterials() && crystals.getCount() < crystalCost) {
-            player.sendSystemMessage(Component.translatable(spawnPad.getMessageKey("no_crystals"), crystalCost));
+            Messages.send(player, MessageType.WARNING, spawnPad.getMessageKey("no_crystals"), crystalCost);
             return InteractionResult.FAIL;
         }
 
@@ -50,7 +51,7 @@ public class SoulCrystalItem extends BaseItem {
 
         spawnPad.awaken(serverLevel, center, size);
         level.playSound(null, center, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1f, 0.7f);
-        player.sendSystemMessage(Component.translatable(spawnPad.getMessageKey("awakened")));
+        Messages.send(player, MessageType.SUCCESS, spawnPad.getMessageKey("awakened"));
         return InteractionResult.SUCCESS;
     }
 }

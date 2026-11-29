@@ -1,7 +1,6 @@
 package org.bsdevelopment.soul_harvest.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -32,6 +31,8 @@ import org.bsdevelopment.soul_harvest.registry.ModBlocks;
 import org.bsdevelopment.soul_harvest.registry.ModItems;
 import org.bsdevelopment.soul_harvest.registry.ModParticles;
 import org.bsdevelopment.soul_harvest.registry.ModTags;
+import org.bsdevelopment.soul_harvest.utilities.MessageType;
+import org.bsdevelopment.soul_harvest.utilities.Messages;
 import org.jspecify.annotations.Nullable;
 
 public class SoulRitualShrineBlock extends Block implements EntityBlock {
@@ -76,18 +77,18 @@ public class SoulRitualShrineBlock extends Block implements EntityBlock {
         if (!(level.getBlockEntity(pos) instanceof SoulRitualShrineBlockEntity shrine)) return InteractionResult.FAIL;
 
         if (state.getValue(ACTIVE)) {
-            player.sendSystemMessage(Component.translatable("message.soul_harvest.soul_ritual_shrine.busy"));
+            Messages.send(player, MessageType.WARNING, "message.soul_harvest.soul_ritual_shrine.busy");
             return InteractionResult.FAIL;
         }
 
         Mob mob = level.getEntitiesOfClass(Mob.class, new AABB(pos), target -> isOnShrine(target, pos)).stream().findFirst().orElse(null);
         if (mob == null) {
-            player.sendSystemMessage(Component.translatable("message.soul_harvest.soul_ritual_shrine.no_mob"));
+            Messages.send(player, MessageType.WARNING, "message.soul_harvest.soul_ritual_shrine.no_mob");
             return InteractionResult.FAIL;
         }
 
         if (mob.typeHolder().is(ModTags.RITUAL_BLACKLIST) || SpawnEggItem.byId(mob.getType()).isEmpty()) {
-            player.sendSystemMessage(Component.translatable("message.soul_harvest.soul_ritual_shrine.no_egg"));
+            Messages.send(player, MessageType.ERROR, "message.soul_harvest.soul_ritual_shrine.no_egg");
             return InteractionResult.FAIL;
         }
 

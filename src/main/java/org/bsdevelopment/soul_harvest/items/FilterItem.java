@@ -14,6 +14,8 @@ import org.bsdevelopment.soul_harvest.component.FilterData;
 import org.bsdevelopment.soul_harvest.container.FilterContainer;
 import org.bsdevelopment.soul_harvest.items.base.BaseItem;
 import org.bsdevelopment.soul_harvest.registry.ModComponents;
+import org.bsdevelopment.soul_harvest.utilities.MessageType;
+import org.bsdevelopment.soul_harvest.utilities.Messages;
 
 import java.util.function.Consumer;
 
@@ -49,12 +51,12 @@ public class FilterItem extends BaseItem {
 
         if (player.isShiftKeyDown()) {
             filter.set(ModComponents.FILTER_SETTINGS.get(), filterable.copyFilterSettings());
-            player.sendSystemMessage(Component.translatable("message.soul_harvest.filter.copied"));
+            Messages.send(player, MessageType.SUCCESS, "message.soul_harvest.filter.copied");
             return InteractionResult.SUCCESS;
         }
 
         filterable.applyFilterSettings(filter.get(ModComponents.FILTER_SETTINGS.get()));
-        player.sendSystemMessage(Component.translatable("message.soul_harvest.filter.pasted"));
+        Messages.send(player, MessageType.SUCCESS, "message.soul_harvest.filter.pasted");
         return InteractionResult.SUCCESS;
     }
 

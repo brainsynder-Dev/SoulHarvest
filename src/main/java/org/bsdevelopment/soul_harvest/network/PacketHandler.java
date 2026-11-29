@@ -8,7 +8,6 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import org.bsdevelopment.soul_harvest.network.client.DebugChatMessagePayload;
 import org.bsdevelopment.soul_harvest.network.client.RiftTeleportPayload;
 import org.bsdevelopment.soul_harvest.network.client.MessagePayload;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
@@ -17,7 +16,6 @@ public class PacketHandler {
     public static void registerNetworking(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(ModConstants.MOD_ID);
 
-        registrar.playToClient(DebugChatMessagePayload.ID, DebugChatMessagePayload.CODEC, DebugChatMessagePayload::process);
         registrar.playToClient(RiftTeleportPayload.ID, RiftTeleportPayload.CODEC, RiftTeleportPayload::process);
         registrar.playToClient(MessagePayload.ID, MessagePayload.CODEC, MessagePayload::process);
         registrar.playToServer(GhostSlotPayload.ID, GhostSlotPayload.CODEC, GhostSlotPayload::process);
