@@ -20,10 +20,11 @@ import org.bsdevelopment.soul_harvest.blocks.entity.LootExtractorBlockEntity;
 import org.bsdevelopment.soul_harvest.client.screen.widgets.IconButton;
 import org.bsdevelopment.soul_harvest.client.screen.widgets.Widgets;
 import org.bsdevelopment.soul_harvest.container.LootExtractorContainer;
-import org.bsdevelopment.soul_harvest.network.PacketHandler;
 import org.bsdevelopment.soul_harvest.network.LootExtractorSettingPayload;
+import org.bsdevelopment.soul_harvest.network.PacketHandler;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
 import org.bsdevelopment.soul_harvest.registry.ModItems;
+import org.bsdevelopment.soul_harvest.utilities.ModUtilities;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +56,7 @@ public class LootExtractorScreen extends AbstractContainerScreen<LootExtractorCo
         priorityField.setBordered(false);
         priorityField.setMaxLength(4);
         priorityField.setFilter(text -> text.matches("-?\\d{0,3}"));
-        priorityField.setTextColor(GuiUtils.color("#AEEBDC"));
+        priorityField.setTextColor(ModUtilities.color("#AEEBDC"));
         priorityField.setValue(String.valueOf(menu.getPriority()));
         priorityField.setTooltip(Tooltip.create(tooltip("priority", "priority.description")));
         addRenderableWidget(priorityField);
@@ -130,15 +131,15 @@ public class LootExtractorScreen extends AbstractContainerScreen<LootExtractorCo
 
         Widgets.WidgetInfo priorityBox = priorityField.isFocused() ? Widgets.BOX_FOCUSED : isOver(mouseX, mouseY, 72, 55, 94, 14) ? Widgets.BOX_HOVER : Widgets.BOX_NORMAL;
         GuiUtils.drawNineSlice(guiGraphics, priorityBox, leftPos + 72, topPos + 55, 94, 14, 3);
-        guiGraphics.fill(leftPos + 152, topPos + 57, leftPos + 153, topPos + 67, GuiUtils.color("#0A0B0E"));
+        guiGraphics.fill(leftPos + 152, topPos + 57, leftPos + 153, topPos + 67, ModUtilities.color("#0A0B0E"));
         drawStepper(guiGraphics, Widgets.CHEVRON_UP, 155, 57, 153, 56, 12, 5, mouseX, mouseY);
         drawStepper(guiGraphics, Widgets.CHEVRON_DOWN, 155, 63, 153, 62, 12, 6, mouseX, mouseY);
     }
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        int labelColor = GuiUtils.color("#A0A4AC");
-        guiGraphics.text(font, title, titleLabelX, titleLabelY, GuiUtils.color("#AEEBDC"), false);
+        int labelColor = ModUtilities.color("#A0A4AC");
+        guiGraphics.text(font, title, titleLabelX, titleLabelY, ModUtilities.color("#AEEBDC"), false);
         guiGraphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, labelColor, false);
         guiGraphics.text(font, translate("priority"), 73, 45, labelColor, false);
         guiGraphics.text(font, translate("waiting"), 8, 82, labelColor, false);
@@ -146,7 +147,7 @@ public class LootExtractorScreen extends AbstractContainerScreen<LootExtractorCo
         int priority = menu.getPriority();
         if (!priorityField.isFocused() && priority != 0) {
             Component hint = translate(priority > 0 ? "filled_first" : "filled_last");
-            guiGraphics.text(font, hint, 149 - font.width(hint), 58, GuiUtils.color("#60646C"), false);
+            guiGraphics.text(font, hint, 149 - font.width(hint), 58, ModUtilities.color("#60646C"), false);
         }
     }
 
@@ -177,7 +178,7 @@ public class LootExtractorScreen extends AbstractContainerScreen<LootExtractorCo
 
     private void drawStepper(GuiGraphicsExtractor guiGraphics, Widgets.WidgetInfo chevron, int chevronX, int chevronY, int areaX, int areaY, int areaWidth, int areaHeight, int mouseX, int mouseY) {
         boolean hovered = isOver(mouseX, mouseY, areaX, areaY, areaWidth, areaHeight);
-        if (hovered) guiGraphics.fill(leftPos + areaX, topPos + areaY, leftPos + areaX + areaWidth, topPos + areaY + areaHeight, ARGB.color(0x32, GuiUtils.color("#96FFEB")));
+        if (hovered) guiGraphics.fill(leftPos + areaX, topPos + areaY, leftPos + areaX + areaWidth, topPos + areaY + areaHeight, ARGB.color(0x32, ModUtilities.color("#96FFEB")));
 
         GuiUtils.drawWidget(guiGraphics, chevron, leftPos + chevronX, topPos + chevronY, hovered ? -1 : ARGB.white(0.7f));
     }
@@ -230,7 +231,7 @@ public class LootExtractorScreen extends AbstractContainerScreen<LootExtractorCo
     }
 
     private MutableComponent tooltip(String titleKey, String bodyKey) {
-        return translate(titleKey).copy().append("\n").append(translate(bodyKey).copy().withColor(GuiUtils.color("#A0A4AC")));
+        return translate(titleKey).copy().append("\n").append(translate(bodyKey).copy().withColor(ModUtilities.color("#A0A4AC")));
     }
 
     private Component translate(String key) {

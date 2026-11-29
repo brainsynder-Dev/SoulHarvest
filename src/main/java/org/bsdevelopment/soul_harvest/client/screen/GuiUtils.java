@@ -2,8 +2,6 @@ package org.bsdevelopment.soul_harvest.client.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.network.chat.TextColor;
-import net.minecraft.util.ARGB;
 import org.bsdevelopment.soul_harvest.client.screen.widgets.Widgets;
 
 public class GuiUtils {
@@ -32,9 +30,5 @@ public class GuiUtils {
                 guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Widgets.WIDGETS_TEXTURE, x + column[2], y + row[2], widget.u() + column[0], widget.v() + row[0], column[3], row[3], column[1], row[1], 256, 256);
             }
         }
-    }
-
-    public static int color(String hex) {
-        return ARGB.opaque(TextColor.parseColor(hex).getOrThrow().getValue());
     }
 }

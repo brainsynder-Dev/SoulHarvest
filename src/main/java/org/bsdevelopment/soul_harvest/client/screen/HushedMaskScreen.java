@@ -17,14 +17,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import org.bsdevelopment.soul_harvest.blocks.entity.HushedMaskBlockEntity;
 import org.bsdevelopment.soul_harvest.blocks.entity.HushedMaskBlockEntity.MuteType;
+import org.bsdevelopment.soul_harvest.blocks.entity.HushedMaskBlockEntity;
 import org.bsdevelopment.soul_harvest.client.render.HushAreaRenderer;
 import org.bsdevelopment.soul_harvest.client.screen.widgets.IconButton;
 import org.bsdevelopment.soul_harvest.client.screen.widgets.Widgets;
 import org.bsdevelopment.soul_harvest.network.HushSettingsPayload;
 import org.bsdevelopment.soul_harvest.network.PacketHandler;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
+import org.bsdevelopment.soul_harvest.utilities.ModUtilities;
 
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -86,9 +87,9 @@ public class HushedMaskScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        int titleColor = GuiUtils.color("#AEEBDC");
-        int labelColor = GuiUtils.color("#A0A4AC");
-        int mutedColor = GuiUtils.color("#70747E");
+        int titleColor = ModUtilities.color("#AEEBDC");
+        int labelColor = ModUtilities.color("#A0A4AC");
+        int mutedColor = ModUtilities.color("#70747E");
 
         guiGraphics.text(font, title, leftPos + 8, topPos + 5, titleColor, false);
         guiGraphics.item(new ItemStack(mask.getBlockState().getBlock()), leftPos + 11, topPos + 21);
@@ -181,7 +182,7 @@ public class HushedMaskScreen extends Screen {
         int gridHeight = sizes[2] * cellSize + 1;
         int gridX = leftPos + 100 + (62 - gridWidth) / 2;
         int gridY = topPos + 67 + Math.floorDiv(32 - gridHeight, 2);
-        int cellColor = HushAreaRenderer.isShown(mask.getBlockPos()) ? GuiUtils.color("#3CBAA8") : GuiUtils.color("#2C6E68");
+        int cellColor = HushAreaRenderer.isShown(mask.getBlockPos()) ? ModUtilities.color("#3CBAA8") : ModUtilities.color("#2C6E68");
 
         for (int row = 0; row < sizes[2]; row++) {
             for (int column = 0; column < sizes[0]; column++) {
@@ -192,8 +193,8 @@ public class HushedMaskScreen extends Screen {
         }
 
         int maskX = leftPos + 128;
-        guiGraphics.fill(maskX, gridY + gridHeight + 1, maskX + 6, gridY + gridHeight + 3, GuiUtils.color("#C4C0B8"));
-        guiGraphics.fill(maskX + 1, gridY + gridHeight + 2, maskX + 5, gridY + gridHeight + 3, GuiUtils.color("#22787A"));
+        guiGraphics.fill(maskX, gridY + gridHeight + 1, maskX + 6, gridY + gridHeight + 3, ModUtilities.color("#C4C0B8"));
+        guiGraphics.fill(maskX + 1, gridY + gridHeight + 2, maskX + 5, gridY + gridHeight + 3, ModUtilities.color("#22787A"));
     }
 
     private void drawMuteSetting(GuiGraphicsExtractor guiGraphics, MuteType muteType, int mouseX, int mouseY, int titleColor, int labelColor, int mutedColor) {
@@ -220,7 +221,7 @@ public class HushedMaskScreen extends Screen {
 
     private void drawSectionHeader(GuiGraphicsExtractor guiGraphics, Component header, int headerY, int headerColor) {
         guiGraphics.text(font, header, leftPos + 10, topPos + headerY + 4, headerColor, false);
-        guiGraphics.fill(leftPos + 14 + font.width(header), topPos + headerY + 8, leftPos + 160, topPos + headerY + 9, GuiUtils.color("#34373E"));
+        guiGraphics.fill(leftPos + 14 + font.width(header), topPos + headerY + 8, leftPos + 160, topPos + headerY + 9, ModUtilities.color("#34373E"));
     }
 
     private void drawRightAlignedText(GuiGraphicsExtractor guiGraphics, Component text, int rightX, int textY, int textColor) {
@@ -271,7 +272,7 @@ public class HushedMaskScreen extends Screen {
     private MutableComponent getTooltip(String key) {
         if (!hasDescription(key)) return translate(key).copy();
 
-        return translate(key).copy().append("\n").append(translate(key + ".description").copy().withColor(GuiUtils.color("#A0A4AC")));
+        return translate(key).copy().append("\n").append(translate(key + ".description").copy().withColor(ModUtilities.color("#A0A4AC")));
     }
 
     private Component translate(String key, Object... arguments) {

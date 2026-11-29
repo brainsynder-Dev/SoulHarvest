@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import org.bsdevelopment.soul_harvest.blocks.entity.WisdomVesselBlockEntity;
 import org.bsdevelopment.soul_harvest.items.WisdomVesselItem;
 import org.bsdevelopment.soul_harvest.registry.ModFluids;
+import org.bsdevelopment.soul_harvest.utilities.ModUtilities;
 
 public class FluidTooltipRenderer implements ClientTooltipComponent {
     private final WisdomVesselItem.FluidTooltip tooltip;
@@ -31,7 +32,7 @@ public class FluidTooltipRenderer implements ClientTooltipComponent {
     @Override
     public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor guiGraphics) {
         int barWidth = getWidth(font);
-        guiGraphics.fill(x, y, x + barWidth, y + 12, GuiUtils.color("#1E1F22"));
+        guiGraphics.fill(x, y, x + barWidth, y + 12, ModUtilities.color("#1E1F22"));
 
         int fillWidth = Math.round((barWidth - 2) * Math.min(1f, (float) tooltip.storedAmount() / tooltip.capacity()));
         if (fillWidth > 0) {
@@ -42,7 +43,7 @@ public class FluidTooltipRenderer implements ClientTooltipComponent {
             guiGraphics.disableScissor();
         }
 
-        guiGraphics.outline(x, y, barWidth, 12, GuiUtils.color("#5A5E66"));
+        guiGraphics.outline(x, y, barWidth, 12, ModUtilities.color("#5A5E66"));
         guiGraphics.centeredText(font, getLabel(), x + barWidth / 2, y + 2, -1);
     }
 

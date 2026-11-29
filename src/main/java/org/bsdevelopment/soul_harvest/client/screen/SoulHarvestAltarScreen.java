@@ -13,6 +13,7 @@ import org.bsdevelopment.soul_harvest.blocks.entity.SoulHarvestAltarBlockEntity;
 import org.bsdevelopment.soul_harvest.client.screen.widgets.Widgets;
 import org.bsdevelopment.soul_harvest.container.SoulHarvestAltarContainer;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
+import org.bsdevelopment.soul_harvest.utilities.ModUtilities;
 
 public class SoulHarvestAltarScreen extends AbstractContainerScreen<SoulHarvestAltarContainer> {
     private final SoulHarvestAltarBlockEntity altar;
@@ -44,8 +45,8 @@ public class SoulHarvestAltarScreen extends AbstractContainerScreen<SoulHarvestA
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        guiGraphics.text(font, title, titleLabelX, titleLabelY, GuiUtils.color("#AEEBDC"), false);
-        guiGraphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, GuiUtils.color("#A0A4AC"), false);
+        guiGraphics.text(font, title, titleLabelX, titleLabelY, ModUtilities.color("#AEEBDC"), false);
+        guiGraphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, ModUtilities.color("#A0A4AC"), false);
     }
 
     @Override

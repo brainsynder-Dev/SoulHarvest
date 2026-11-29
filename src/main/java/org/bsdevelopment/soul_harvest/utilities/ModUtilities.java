@@ -1,6 +1,8 @@
 package org.bsdevelopment.soul_harvest.utilities;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 
 import java.math.RoundingMode;
@@ -19,6 +21,10 @@ public class ModUtilities {
             loreIndex++;
         }
         return components;
+    }
+
+    public static int color(String hex) {
+        return ARGB.opaque(TextColor.parseColor(hex).getOrThrow().getValue());
     }
 
     public static String formatCompactNumber(long number) {

@@ -24,6 +24,7 @@ import org.bsdevelopment.soul_harvest.network.PacketHandler;
 import org.bsdevelopment.soul_harvest.registry.ModComponents;
 import org.bsdevelopment.soul_harvest.registry.ModConstants;
 import org.bsdevelopment.soul_harvest.utilities.ItemFilterPredicates;
+import org.bsdevelopment.soul_harvest.utilities.ModUtilities;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,8 +59,8 @@ public class FilterScreen extends AbstractContainerScreen<FilterContainer> {
         dataField = new EditBox(font, leftPos + 11, topPos + 95, 154, 10, translate("data"));
         dataField.setBordered(false);
         dataField.setMaxLength(256);
-        dataField.setTextColor(GuiUtils.color("#F0C45C"));
-        dataField.setHint(translate("data.hint").copy().withColor(GuiUtils.color("#60646C")));
+        dataField.setTextColor(ModUtilities.color("#F0C45C"));
+        dataField.setHint(translate("data.hint").copy().withColor(ModUtilities.color("#60646C")));
         dataField.setResponder(this::validateData);
         addRenderableWidget(dataField);
 
@@ -105,7 +106,7 @@ public class FilterScreen extends AbstractContainerScreen<FilterContainer> {
         boolean hoverDropdown = isOver(mouseX, mouseY, 72, 55, 94, 14);
         Widgets.WidgetInfo dropdownBox = !hasSelectedEntry() ? Widgets.BOX_DISABLED : dropdownOpen ? Widgets.BOX_FOCUSED : hoverDropdown ? Widgets.BOX_HOVER : Widgets.BOX_NORMAL;
         GuiUtils.drawNineSlice(guiGraphics, dropdownBox, leftPos + 72, topPos + 55, 94, 14, 3);
-        if (hasSelectedEntry()) guiGraphics.text(font, font.plainSubstrByWidth(currentTagLabel(), 76), leftPos + 76, topPos + 58, GuiUtils.color("#AEEBDC"), false);
+        if (hasSelectedEntry()) guiGraphics.text(font, font.plainSubstrByWidth(currentTagLabel(), 76), leftPos + 76, topPos + 58, ModUtilities.color("#AEEBDC"), false);
 
         GuiUtils.drawWidget(guiGraphics, dropdownOpen ? Widgets.CHEVRON_UP : Widgets.CHEVRON_DOWN, leftPos + 72 + 83, topPos + 55 + 5);
 
@@ -115,8 +116,8 @@ public class FilterScreen extends AbstractContainerScreen<FilterContainer> {
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        int labelColor = GuiUtils.color("#A0A4AC");
-        guiGraphics.text(font, title, titleLabelX, titleLabelY, GuiUtils.color("#AEEBDC"), false);
+        int labelColor = ModUtilities.color("#A0A4AC");
+        guiGraphics.text(font, title, titleLabelX, titleLabelY, ModUtilities.color("#AEEBDC"), false);
         guiGraphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, labelColor, false);
 
         String slotNumber = selectedSlot >= 0 ? String.valueOf(selectedSlot + 1) : "-";
@@ -210,7 +211,7 @@ public class FilterScreen extends AbstractContainerScreen<FilterContainer> {
             int rowY = y + 2 + row * 12;
             if (optionIndex == hoveredRow) GuiUtils.drawNineSlice(guiGraphics, Widgets.LIST_ROW_HOVER, x + 2, rowY, 84, 12, 1);
 
-            guiGraphics.text(font, font.plainSubstrByWidth(optionLabel(options, optionIndex), 80), x + 4, rowY + 2, GuiUtils.color("#AEEBDC"), false);
+            guiGraphics.text(font, font.plainSubstrByWidth(optionLabel(options, optionIndex), 80), x + 4, rowY + 2, ModUtilities.color("#AEEBDC"), false);
         }
 
         if (options.size() > 6) {
@@ -226,7 +227,7 @@ public class FilterScreen extends AbstractContainerScreen<FilterContainer> {
     private void drawTooltips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         if (isOver(mouseX, mouseY, 7, 92, 162, 14) && hasSelectedEntry()) {
             MutableComponent tooltip = dataError != null
-                    ? tooltip("data.invalid", null).append("\n").append(Component.literal(dataError).withColor(GuiUtils.color("#E66E6E")))
+                    ? tooltip("data.invalid", null).append("\n").append(Component.literal(dataError).withColor(ModUtilities.color("#E66E6E")))
                     : tooltip("data", "data.description");
 
             guiGraphics.setTooltipForNextFrame(font, tooltip, mouseX, mouseY);
@@ -323,7 +324,7 @@ public class FilterScreen extends AbstractContainerScreen<FilterContainer> {
 
     private MutableComponent tooltip(String titleKey, String bodyKey) {
         MutableComponent tooltip = translate(titleKey).copy();
-        if (bodyKey != null) tooltip.append("\n").append(translate(bodyKey).copy().withColor(GuiUtils.color("#A0A4AC")));
+        if (bodyKey != null) tooltip.append("\n").append(translate(bodyKey).copy().withColor(ModUtilities.color("#A0A4AC")));
 
         return tooltip;
     }

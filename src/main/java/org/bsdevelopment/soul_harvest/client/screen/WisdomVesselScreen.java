@@ -79,8 +79,8 @@ public class WisdomVesselScreen extends AbstractContainerScreen<WisdomVesselCont
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        int labelColor = GuiUtils.color("#A0A4AC");
-        guiGraphics.text(font, title, titleLabelX, titleLabelY, GuiUtils.color("#AEEBDC"), false);
+        int labelColor = ModUtilities.color("#A0A4AC");
+        guiGraphics.text(font, title, titleLabelX, titleLabelY, ModUtilities.color("#AEEBDC"), false);
         guiGraphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, labelColor, false);
         guiGraphics.text(font, Component.translatable("gui.soul_harvest.wisdom_vessel.store"), 109, 54, labelColor, false);
         guiGraphics.text(font, Component.translatable("gui.soul_harvest.wisdom_vessel.take"), 109, 75, labelColor, false);
@@ -89,8 +89,8 @@ public class WisdomVesselScreen extends AbstractContainerScreen<WisdomVesselCont
         float storedLevels = ModUtilities.getExactLevel(storedExperience);
         Component experience = Component.translatable("gui.soul_harvest.wisdom_vessel.experience", String.format("%,d", storedExperience));
         Component levels = Component.translatable("gui.soul_harvest.wisdom_vessel.levels", String.format("%.1f", storedLevels));
-        guiGraphics.text(font, experience, 85 - font.width(experience) / 2, 19, GuiUtils.color("#80FF20"), false);
-        guiGraphics.text(font, levels, 85 - font.width(levels) / 2, 28, GuiUtils.color("#AEEBDC"), false);
+        guiGraphics.text(font, experience, 85 - font.width(experience) / 2, 19, ModUtilities.color("#80FF20"), false);
+        guiGraphics.text(font, levels, 85 - font.width(levels) / 2, 28, ModUtilities.color("#AEEBDC"), false);
     }
 
     @Override

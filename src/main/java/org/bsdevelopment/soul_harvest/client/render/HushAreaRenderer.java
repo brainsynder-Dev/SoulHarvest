@@ -8,7 +8,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.bsdevelopment.soul_harvest.blocks.entity.HushedMaskBlockEntity;
-import org.bsdevelopment.soul_harvest.client.screen.GuiUtils;
+import org.bsdevelopment.soul_harvest.utilities.ModUtilities;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -33,7 +33,7 @@ public class HushAreaRenderer {
             return;
         }
 
-        int areaColor = GuiUtils.color("#63E3C7");
+        int areaColor = ModUtilities.color("#63E3C7");
         SHOWN_MASKS.removeIf(maskPos -> !(minecraft.level.getBlockEntity(maskPos) instanceof HushedMaskBlockEntity));
         for (BlockPos maskPos : SHOWN_MASKS) {
             if (!(minecraft.level.getBlockEntity(maskPos) instanceof HushedMaskBlockEntity mask)) continue;
