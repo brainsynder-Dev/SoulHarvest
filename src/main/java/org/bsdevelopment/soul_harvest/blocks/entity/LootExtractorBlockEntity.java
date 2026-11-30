@@ -77,6 +77,7 @@ public class LootExtractorBlockEntity extends InventoryBlockEntity implements IL
     private int priority = 0;
     private boolean exporting = false;
     private boolean exportedSinceTick = false;
+    private boolean backedUp = false;
 
     public LootExtractorBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlocks.LOOT_EXTRACTOR.getTileEntityType(), 9, pos, blockState);
@@ -100,6 +101,10 @@ public class LootExtractorBlockEntity extends InventoryBlockEntity implements IL
 
     public int getPriority() {
         return priority;
+    }
+
+    public boolean isBackedUp() {
+        return backedUp;
     }
 
     public void applySetting(int setting, int value) {
@@ -153,6 +158,7 @@ public class LootExtractorBlockEntity extends InventoryBlockEntity implements IL
         boolean moved = enabled && !isEmpty() && exportBuffer(level);
         exporting = moved || exportedSinceTick;
         exportedSinceTick = false;
+        backedUp = !moved && isBufferFull();
         if (moved) setChanged();
     }
 
@@ -269,6 +275,12 @@ public class LootExtractorBlockEntity extends InventoryBlockEntity implements IL
         return moved;
     }
 
+    private boolean isBufferFull() {
+        for (ItemStack stack : getItems()) if (stack.isEmpty()) return false;
+
+        return true;
+    }
+
     private int insertIntoBuffer(ItemStack stack) {
         int inserted = 0;
         for (int slot = 0; slot < getContainerSize() && !stack.isEmpty(); slot++) {
@@ -295,8 +307,13 @@ public class LootExtractorBlockEntity extends InventoryBlockEntity implements IL
     }
 
     private int insertIntoDestination(ResourceHandler<ItemResource> destination, ItemStack stack) {
+        ItemResource resource = ItemResource.of(stack);
+        boolean sophisticatedStorage = destination.getClass().getName().startsWith("net.p3pp3rf1y.sophisticated");
+
         try (Transaction transaction = Transaction.openRoot()) {
-            int inserted = ResourceHandlerUtil.insertStacking(destination, ItemResource.of(stack), stack.getCount(), transaction);
+            int inserted = sophisticatedStorage
+                    ? destination.insert(resource, stack.getCount(), transaction)
+                    : ResourceHandlerUtil.insertStacking(destination, resource, stack.getCount(), transaction);
             if (inserted > 0) transaction.commit();
             return inserted;
         }
