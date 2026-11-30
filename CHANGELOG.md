@@ -1,5 +1,6 @@
 ## 261.2-8
 - fix: stop logging deaths of named mobs killed by the Soul Harvest fake player
+- fix: skip backed up Loot Extractors when distributing drops so a full destination doesn't lag the server
 
 ## 26.1.2-7
 - feat: filter setting copying/pasting for Loot Extractor using the Filter Item

@@ -298,7 +298,7 @@ public class SoulHarvestAltarBlockEntity extends InventoryBlockEntity implements
                 continue;
             }
 
-            if (extractor.isEnabled()) extractorsByPriority.computeIfAbsent(extractor.getPriority(), priority -> new ArrayList<>()).add(extractor);
+            if (extractor.isEnabled() && !extractor.isBackedUp()) extractorsByPriority.computeIfAbsent(extractor.getPriority(), priority -> new ArrayList<>()).add(extractor);
         }
 
         distributionTurn++;
