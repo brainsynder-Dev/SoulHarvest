@@ -1,4 +1,4 @@
-## 261.2-8
+## 26.1.2-8
 - fix: stop logging deaths of named mobs killed by the Soul Harvest fake player
 - fix: skip backed up Loot Extractors when distributing drops so a full destination doesn't lag the server
 - fix: use insert for Sophisticated Storage and track when the Loot Extractor is backed up
